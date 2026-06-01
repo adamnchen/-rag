@@ -73,6 +73,19 @@ class Settings(BaseSettings):
     # RAG 配置
     top_k: int = 15
     temperature: float = 0.7
+    
+    # BM25 配置
+    use_bm25: bool = True
+    bm25_index_path: str = "../data/bm25_index.pkl"
+    
+    # Reranker 配置
+    use_reranker: bool = True
+    reranker_model: str = "BAAI/bge-reranker-large"
+    reranker_device: str = "cuda"
+    
+    # 混合检索权重
+    vector_weight: float = 0.7
+    bm25_weight: float = 0.3
 
     class Config:
         env_file = str(BACKEND_DIR / ".env")

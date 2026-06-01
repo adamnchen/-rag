@@ -34,3 +34,9 @@ dashscope==1.20.11
 # HTTP 请求
 httpx==0.28.1
 requests==2.32.3
+
+# BM25 检索
+rank-bm25==0.2.2
+
+# Reranker 模型
+FlagEmbedding==1.2.11

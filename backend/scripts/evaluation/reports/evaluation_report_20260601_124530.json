@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-06-01T12:45:30.327712",
+  "total_samples": 10,
+  "metrics": {
+    "hit_at_k": {
+      "1": 0.8,
+      "3": 0.9,
+      "5": 0.9,
+      "10": 1.0
+    },
+    "mrr": 0.8642857142857142
+  },
+  "mrr_details": [
+    {
+      "query": "怀孕都42周了还没生怎么办？",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    },
+    {
+      "query": "我肚子疼了三天还拉肚子带血丝，可能是什么问题？",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    },
+    {
+      "query": "孩子咳嗽发烧5天了一直不好，需要做什么检查？",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    },
+    {
+      "query": "股骨颈骨折的临床路径是什么？",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    },
+    {
+      "query": "慢性肾炎需要做哪些检查？",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    },
+    {
+      "query": "克罗恩病的诊断标准是什么？",
+      "rank": 7,
+      "reciprocal_rank": 0.14285714285714285,
+      "retrieved_count": 10
+    },
+    {
+      "query": "主诉:腹部疼痛不适5天\n病史:腹部疼痛不适5天,大便次数增多,小便正常。无恶心,无呕吐。无发热。",
+      "rank": 2,
+      "reciprocal_rank": 0.5,
+      "retrieved_count": 10
+    },
+    {
+      "query": "主诉:关节疼痛2周\n病史:双膝关节疼痛2周,活动后加重,休息后缓解。无红肿发热。",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    },
+    {
+      "query": "主诉:咳嗽发热3天\n病史:咳嗽发热3天,体温最高38.5℃,伴有咽痛,无胸痛气促。",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    },
+    {
+      "query": "糖尿病患者需要定期做哪些检查？",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "retrieved_count": 10
+    }
+  ],
+  "interpretation": [
+    "[OK] Hit@5=0.900 高于0.8，检索层表现良好",
+    "  如果答案质量仍不好，问题可能在生成层",
+    "[OK] MRR=0.864 高于0.7，排序质量优秀"
+  ]
+}
