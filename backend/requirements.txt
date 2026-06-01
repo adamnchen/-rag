@@ -1,0 +1,36 @@
+# LangChain 核心库（版本兼容）
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-core==0.3.17
+
+# LangServe - API 暴露
+langserve[all]==0.3.0
+
+# 向量数据库
+chromadb==0.5.23
+
+# 文档处理
+pypdf==5.1.0
+python-docx==1.1.2
+python-pptx==1.0.2
+
+# Embedding 模型
+sentence-transformers==3.3.1
+
+# Web 框架
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# 工具库
+python-multipart==0.0.20
+aiofiles==24.1.0
+python-dotenv==1.0.1
+
+# 国内大模型 SDK - 通义千问
+dashscope==1.20.11
+
+# HTTP 请求
+httpx==0.28.1
+requests==2.32.3

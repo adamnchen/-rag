@@ -1,0 +1,40 @@
+# Local model files and downloaded weights
+models/
+**/models/
+checkpoints/
+**/checkpoints/
+weights/
+**/weights/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+*.ckpt
+*.h5
+*.model
+*.pkl
+*.pickle
+*.joblib
+*.faiss
+*.index
+
+# Local vector databases / generated retrieval indexes
+data/vectordb/
+data/vectordb_bge/
+**/data/vectordb/
+**/data/vectordb_bge/
+*.sqlite
+*.sqlite3
+*.db
+
+# Runtime/cache files
+.env
+.env.local
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

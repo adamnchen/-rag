@@ -1,0 +1,62 @@
+[
+  {
+    "query": "怀孕都42周了还没生怎么办？",
+    "relevant_docs": ["过期妊娠临床路径", "妊娠"],
+    "category": "symptom_consultation",
+    "description": "过期妊娠相关咨询"
+  },
+  {
+    "query": "我肚子疼了三天还拉肚子带血丝，可能是什么问题？",
+    "relevant_docs": ["腹痛", "腹泻", "消化系统"],
+    "category": "symptom_consultation",
+    "description": "消化系统症状咨询"
+  },
+  {
+    "query": "孩子咳嗽发烧5天了一直不好，需要做什么检查？",
+    "relevant_docs": ["咳嗽", "发热", "儿科", "呼吸系统"],
+    "category": "exam_recommendation",
+    "description": "儿科检查推荐"
+  },
+  {
+    "query": "股骨颈骨折的临床路径是什么？",
+    "relevant_docs": ["股骨颈骨折", "骨折"],
+    "category": "disease_query",
+    "description": "骨科疾病路径查询"
+  },
+  {
+    "query": "慢性肾炎需要做哪些检查？",
+    "relevant_docs": ["慢性肾炎", "肾炎", "肾脏"],
+    "category": "exam_recommendation",
+    "description": "肾内科检查推荐"
+  },
+  {
+    "query": "克罗恩病的诊断标准是什么？",
+    "relevant_docs": ["克罗恩", "克罗恩病"],
+    "category": "disease_query",
+    "description": "消化科疾病诊断标准"
+  },
+  {
+    "query": "主诉:腹部疼痛不适5天\n病史:腹部疼痛不适5天,大便次数增多,小便正常。无恶心,无呕吐。无发热。",
+    "relevant_docs": ["腹痛", "腹部", "消化系统", "血常规", "尿常规", "大便常规"],
+    "category": "medical_recommendation",
+    "description": "病历检查项目推荐"
+  },
+  {
+    "query": "主诉:关节疼痛2周\n病史:双膝关节疼痛2周,活动后加重,休息后缓解。无红肿发热。",
+    "relevant_docs": ["关节", "骨科", "X线", "血常规"],
+    "category": "medical_recommendation",
+    "description": "骨科病历检查推荐"
+  },
+  {
+    "query": "主诉:咳嗽发热3天\n病史:咳嗽发热3天,体温最高38.5℃,伴有咽痛,无胸痛气促。",
+    "relevant_docs": ["咳嗽", "发热", "呼吸系统", "血常规", "胸部X线"],
+    "category": "medical_recommendation",
+    "description": "呼吸科病历检查推荐"
+  },
+  {
+    "query": "糖尿病患者需要定期做哪些检查？",
+    "relevant_docs": ["糖尿病", "血糖", "内分泌"],
+    "category": "exam_recommendation",
+    "description": "慢病管理检查推荐"
+  }
+]

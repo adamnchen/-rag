@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医院 RAG 知识库测试</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <h1>医院 RAG 知识库测试系统</h1>
+            <p>基于 224 个临床路径文档的智能问答系统</p>
+        </div>
+
+        <div class="main-container">
+            <div class="query-section">
+                <div class="mode-switch advanced-toggle">
+                    <button 
+                        @click="showAdvanced = !showAdvanced" 
+                        class="mode-button active"
+                    >
+                        🤖 智能识别模式
+                    </button>
+                    <button 
+                        @click="showAdvanced = !showAdvanced" 
+                        class="mode-button secondary"
+                    >
+                        {{ showAdvanced ? '收起高级设置' : '高级设置' }}
+                    </button>
+                </div>
+
+                <div v-if="showAdvanced" class="mode-switch advanced-modes">
+                    <button 
+                        @click="switchMode('auto')" 
+                        :class="['mode-button', { active: mode === 'auto' }]"
+                    >
+                        🤖 智能识别
+                    </button>
+                    <button 
+                        @click="switchMode('general_qa')" 
+                        :class="['mode-button', { active: mode === 'general_qa' }]"
+                    >
+                        📚 普通问答
+                    </button>
+                    <button 
+                        @click="switchMode('medical_recommendation')" 
+                        :class="['mode-button', { active: mode === 'medical_recommendation' }]"
+                    >
+                        🏥 检查项目推荐
+                    </button>
+                    <button 
+                        @click="switchMode('disease_query')" 
+                        :class="['mode-button', { active: mode === 'disease_query' }]"
+                    >
+                        🧾 疾病路径查询
+                    </button>
+                    <button 
+                        @click="switchMode('treatment_query')" 
+                        :class="['mode-button', { active: mode === 'treatment_query' }]"
+                    >
+                        💊 治疗方案查询
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <textarea 
+                        v-if="mode === 'medical_recommendation'"
+                        v-model="query" 
+                        class="query-textarea" 
+                        :placeholder="inputPlaceholder"
+                        :disabled="loading"
+                        rows="5"
+                    ></textarea>
+                    <input 
+                        v-else
+                        v-model="query" 
+                        @keyup.enter="submitQuery"
+                        class="query-input" 
+                        type="text" 
+                        :placeholder="inputPlaceholder"
+                        :disabled="loading"
+                    >
+                    <button 
+                        @click="submitQuery" 
+                        class="query-button"
+                        :disabled="loading || !query.trim()"
+                    >
+                        {{ loading ? '查询中...' : actionButtonText }}
+                    </button>
+                </div>
+
+                <div class="settings">
+                    <div class="setting-item mode-indicator">
+                        <span class="mode-badge">当前模式: {{ modeLabel }}</span>
+                        <span v-if="result && result.query_info && result.query_info.detected_intent" class="mode-badge intent-badge">
+                            识别意图: {{ intentLabel(result.query_info.detected_intent.intent) }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="example-queries">
+                    <h4>{{ mode === 'medical_recommendation' ? '病历示例：' : '示例问题：' }}</h4>
+                    <span 
+                        v-for="example in currentExamples" 
+                        :key="example"
+                        @click="query = example"
+                        class="example-tag"
+                    >
+                        {{ example.length > 50 ? example.substring(0, 50) + '...' : example }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div v-if="loading" class="loading">
+                    <div class="spinner"></div>
+                    <div>正在查询知识库...</div>
+                </div>
+
+                <div v-else-if="error" class="error-message">
+                    <strong>查询失败：</strong> {{ error }}
+                </div>
+
+                <div v-else-if="result">
+                    <div v-if="result.query_info && result.query_info.rewritten_queries" class="answer-card query-info-card">
+                        <h3>检索理解</h3>
+                        <div class="query-info-line">
+                            <strong>识别意图：</strong>{{ intentLabel(result.query_info.detected_intent && result.query_info.detected_intent.intent) }}
+                            <span v-if="result.query_info.detected_intent && result.query_info.detected_intent.confidence">
+                                （置信度 {{ result.query_info.detected_intent.confidence }}）
+                            </span>
+                        </div>
+                        <div class="query-info-line" v-if="result.query_info.detected_intent && result.query_info.detected_intent.reasoning">
+                            <strong>判断依据：</strong>{{ result.query_info.detected_intent.reasoning }}
+                        </div>
+                        <div class="query-info-line">
+                            <strong>改写查询：</strong>
+                            <span v-for="rq in result.query_info.rewritten_queries" :key="rq" class="rewrite-tag">{{ rq }}</span>
+                        </div>
+                    </div>
+
+                    <div class="answer-card">
+                        <h3>AI 回答</h3>
+                        <div class="answer-content">{{ result.answer }}</div>
+                    </div>
+
+                    <div v-if="result.source_documents && result.source_documents.length > 0">
+                        <div class="sources-section">
+                            <h3>参考文档 ({{ result.source_documents.length }} 个)</h3>
+
+                            <div class="stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">{{ result.source_documents.length }}</div>
+                                    <div class="stat-label">检索文档数</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">{{ avgScore }}%</div>
+                                    <div class="stat-label">平均匹配度</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">{{ uniqueFiles }}</div>
+                                    <div class="stat-label">涉及文件数</div>
+                                </div>
+                            </div>
+
+                            <div 
+                                v-for="(doc, index) in result.source_documents" 
+                                :key="index"
+                                class="source-card"
+                            >
+                                <div class="source-header">
+                                    <div class="source-title">
+                                        [{{ doc.rank }}] {{ doc.file_name }}
+                                    </div>
+                                    <div class="source-score" :title="doc.distance_score !== undefined ? `原始距离: ${doc.distance_score.toFixed(4)}，距离越小越匹配` : ''">
+                                        匹配度: {{ (doc.similarity_score * 100).toFixed(1) }}%
+                                    </div>
+                                </div>
+                                <div class="source-meta">
+                                    <span v-if="doc.page">第 {{ doc.page }} 页</span>
+                                    <span v-if="doc.chunk_id">片段 #{{ doc.chunk_id }}</span>
+                                </div>
+                                <div class="source-content">
+                                    {{ doc.content_preview || doc.content }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-else class="empty-state">
+                    <div class="empty-state-icon">🔍</div>
+                    <h3>开始您的查询</h3>
+                    <p>在上方输入框中输入问题，或点击示例问题快速开始</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
